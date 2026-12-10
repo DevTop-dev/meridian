@@ -54,7 +54,7 @@
     <p class="sub">On iOS 17 and later there's exactly one way to change the location iOS reports without a jailbreak, and Meridian is built on it.</p>
     <div class="grid3">
       <div class="card"><div class="n">1</div><h3>Apple's developer service</h3><p>Xcode can simulate location on a real iPhone through the <code>LocationSimulation</code> developer service. Meridian drives that same service. It needs <b>Developer Mode</b> on.</p></div>
-      <div class="card"><div class="n">2</div><h3>A trusted tunnel</h3><p>The <b>Meridian Companion</b> on your Mac or PC holds the secure developer tunnel to your iPhone. The app controls it over Wi-Fi. An on-device tunnel is in development.</p></div>
+      <div class="card"><div class="n">2</div><h3>A trusted tunnel</h3><p>Pair <b>once</b> on any Mac or PC. After that Meridian reaches the iPhone's own developer services through LocalDevVPN, with no computer. Or keep using the Companion on your computer.</p></div>
       <div class="card"><div class="n">3</div><h3>Verified, not assumed</h3><p>After every change, Meridian reads iOS's own CoreLocation feed. Third-party apps start as <b>Unverified</b> until you test them in the built-in Lab.</p></div>
     </div>
     <div class="note">
@@ -88,7 +88,7 @@
         <h3>Companion</h3>
         <p>For any Mac or Windows PC. Double-click the launcher: it installs everything and keeps the developer tunnel to your iPhone open.</p>
         <a class="btn block" href="downloads/meridian-companion.zip" download>Download Companion</a>
-        <p class="tiny">macOS: <code>start-mac.command</code> (first time: right-click › Open). Windows: install the free <b>Apple Devices</b> app, then <code>start-windows.bat</code>. Needs Python 3.9+.</p>
+        <p class="tiny">One-time pairing for computer-free use: <code>pair-iphone-mac.command</code> / <code>pair-iphone-windows.bat</code>. Everyday Companion: macOS <code>start-mac.command</code> (first time: right-click › Open). Windows: install the free <b>Apple Devices</b> app, then <code>start-windows.bat</code>. Needs Python 3.9+.</p>
       </div>
       <div class="card">
         <h3>Chrome extension</h3>
@@ -133,7 +133,7 @@
   <section class="section" id="faq">
     <h2>Honest FAQ</h2>
     <details><summary>Will Snapchat, Bump or Locator show the new location?</summary><p>iOS hands them the simulated coordinate, the same as every app that reads CoreLocation. Whether an app accepts it and publishes it to friends depends on that app's own server-side checks, and those aren't public. That's why Meridian marks every app Unverified until you test it. Faking location can break an app's terms and lead to account restrictions.</p></details>
-    <details><summary>Does it work without a computer?</summary><p>The Companion needs a computer while you're simulating. An on-device tunnel (LocalDevVPN plus a pairing file) is in development. It needs a computer only once, for setup.</p></details>
+    <details><summary>Does it work without a computer?</summary><p>After a one-time pairing, yes. Plug the iPhone into any Mac or Windows PC once and run <code>pair-iphone-mac.command</code> or <code>pair-iphone-windows.bat</code> from the Companion download, then scan the QR code. Meridian then changes location on its own through LocalDevVPN (free on the App Store). Meridian must keep running while a location is active. Needs iOS 17.4 to 26.3; the on-device mode is new and not yet tested on many devices.</p></details>
     <details><summary>Why isn't it in the App Store?</summary><p>Apple offers no public API for an app to change the system location. Meridian uses the developer service Xcode uses, which App Store review doesn't allow.</p></details>
     <details><summary>Does the Chrome extension change my phone's location?</summary><p>Only when you press <b>Send to iPhone</b> with the Companion running. Otherwise it affects websites in Chrome only.</p></details>
     <details><summary>How do I go back to my real location?</summary><p>Tap Reset in the app or the extension. If a session dropped, use Force reset, toggle Location Services, or restart the iPhone.</p></details>
