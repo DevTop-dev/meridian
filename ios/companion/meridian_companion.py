@@ -524,6 +524,7 @@ class Api(BaseHTTPRequestHandler):
             "pair_svg": qr_svg(Api.pair_link_url),
             "ondevice": {k: v for k, v in job.items() if k not in ("data", "server")},
             "notices": list(Api.notices),
+            "wg_svg": qr_svg(WIREGUARD_CONF),
         }
 
     def _ui_api(self, name: str, method: str, b: dict) -> dict:
@@ -648,6 +649,19 @@ def qr_svg(text: str) -> str:
 
 # Set by meridian_desktop.py on macOS: reads a root-only file after an admin prompt.
 PRIVILEGED_READER = None
+
+# Loopback-only WireGuard profile (as published by SideStore): routes 10.7.0.1 back
+# into the iPhone, a fallback where LocalDevVPN isn't in the App Store. Wi-Fi only.
+WIREGUARD_CONF = """[Interface]
+PrivateKey = AIIeeUDvk3NeAFJ9BWCQvPJize/9WZibMnGJ/0rt5k4=
+Address = 10.7.0.10/24
+
+[Peer]
+PublicKey = kHDoekeYhBvfW9a9UQ+UCmpbG423eejTjcjW+DT+JF0=
+AllowedIPs = 10.7.0.1/32
+Endpoint = 127.0.0.1:51820
+PersistentKeepalive = 25
+"""
 
 
 def start_ondevice_pairing() -> None:

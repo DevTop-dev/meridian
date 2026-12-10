@@ -112,5 +112,5 @@ impl Session {
 }
 
 fn hint(msg: String) -> String {
-    format!("{msg}. Check: LocalDevVPN connected, Developer Mode on, and the pairing file is from this iPhone.")
+    format!("{msg}. Check: LocalDevVPN (or WireGuard, on Wi-Fi) connected, Developer Mode on, and the pairing file is from this iPhone.")
 }

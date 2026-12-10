@@ -120,6 +120,11 @@
         <p class="hint" id="odMsg"></p>
         <div class="qr" id="odQr" hidden></div>
         <ul class="hint" id="odNotes"></ul>
+        <details style="margin-top:10px">
+          <summary class="hint" style="font-weight:600">LocalDevVPN not available in your country?</summary>
+          <p class="hint">Use the free <b>WireGuard</b> app instead (App Store). In WireGuard tap <b>+</b> › <b>Create from QR code</b> and scan this. Name it Meridian, turn it on, then tap Connect in Meridian. Works on Wi-Fi only.</p>
+          <div class="qr" id="wgQr"></div>
+        </details>
       </details>
     </div>
 
@@ -298,6 +303,7 @@ function render() {
     x.onclick = () => api("places", { action: "remove", lat: pl.lat, lon: pl.lon });
     li.append(go, x); ul.appendChild(li);
   }
+  if (state.wg_svg && !$("wgQr").dataset.set) { $("wgQr").innerHTML = state.wg_svg; $("wgQr").dataset.set = 1; }
   if (state.pair_svg && !$("pairQr").dataset.set) { $("pairQr").innerHTML = state.pair_svg; $("pairQr").dataset.set = 1; }
 
   const od = state.ondevice || {};

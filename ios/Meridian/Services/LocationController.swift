@@ -110,7 +110,7 @@ final class LocationController {
                                      : try await PairingImporter.importFromLink(url)
             onDeviceConfig.pairingFileName = name
             selectBackend(.onDevice)
-            pairingImportMessage = "Pairing file received. Turn on LocalDevVPN, then tap Connect."
+            pairingImportMessage = "Pairing file received. Turn on LocalDevVPN (or WireGuard), then tap Connect."
             await connect()
         } catch {
             pairingImportMessage = error.localizedDescription

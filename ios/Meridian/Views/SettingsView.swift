@@ -90,13 +90,19 @@ struct SettingsView: View {
         @Bindable var controller = controller
         Section {
             SetupStep(n: 1, title: "Pair once on any computer",
-                      detail: "Mac or Windows, yours or a friend's. Unzip the Companion and double-click pair-iphone-mac.command or pair-iphone-windows.bat with this iPhone plugged in. Scan the QR code it shows: Meridian receives the pairing file. The computer is not needed after this.",
+                      detail: "Mac or Windows, yours or a friend's. Plug this iPhone in, open Meridian Desktop and press \"Start one-time pairing\". Scan the QR code it shows: Meridian receives the pairing file. The computer is not needed after this.",
                       done: controller.onDeviceConfig.pairingFileName != nil)
             SetupStep(n: 2, title: "Install LocalDevVPN",
                       detail: "Free App Store app. It only routes 10.7.0.1 back into this iPhone so Meridian can reach its developer services. It does not send your traffic anywhere and does not change location by itself.",
                       done: nil)
             Button { openURL(LocalDevVPN.storeURL) } label: { Label("Get LocalDevVPN", systemImage: "arrow.down.app") }
-            SetupStep(n: 3, title: "Turn LocalDevVPN on, then tap Connect",
+            DisclosureGroup("LocalDevVPN not available in your region?") {
+                Text("Use the free WireGuard app instead. Install it, then add Meridian's loopback profile: tap \"Add profile to WireGuard\" and pick WireGuard in the share sheet. It also only routes 10.7.0.1 back into this iPhone. Limitation: WireGuard's loopback works on Wi-Fi only, not on mobile data.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                Button { openURL(WireGuardLoopback.storeURL) } label: { Label("Get WireGuard", systemImage: "arrow.down.app") }
+                ShareLink(item: WireGuardLoopback.configFile) { Label("Add profile to WireGuard", systemImage: "square.and.arrow.up") }
+            }
+            SetupStep(n: 3, title: "Turn LocalDevVPN (or WireGuard) on, then tap Connect",
                       detail: "The first connect downloads Apple's Developer Disk Image (about 20 MB) and mounts it; after an iPhone restart Meridian mounts it again automatically (needs internet).",
                       done: controller.backendStatus.phase == .ready)
         } header: { Text("Set up – no computer after this") }

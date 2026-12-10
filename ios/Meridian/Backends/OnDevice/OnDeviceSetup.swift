@@ -105,6 +105,32 @@ enum DDIManager {
 }
 
 enum LocalDevVPN {
-    /// App Store search for LocalDevVPN (provides the 10.7.0.1 loopback route).
-    static let storeURL = URL(string: "itms-apps://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?media=software&term=LocalDevVPN")!
+    /// App Store page of LocalDevVPN (provides the 10.7.0.1 loopback route).
+    static let storeURL = URL(string: "itms-apps://apps.apple.com/app/id6755608044")!
+}
+
+/// Fallback where LocalDevVPN isn't sold (e.g. some App Store regions): the official
+/// WireGuard app with a loopback-only profile (the one SideStore publishes). It routes
+/// only 10.7.0.1 back into this iPhone, same as LocalDevVPN, but works on Wi-Fi only.
+enum WireGuardLoopback {
+    static let storeURL = URL(string: "itms-apps://apps.apple.com/app/id1441195209")!
+    static let config = """
+    [Interface]
+    PrivateKey = AIIeeUDvk3NeAFJ9BWCQvPJize/9WZibMnGJ/0rt5k4=
+    Address = 10.7.0.10/24
+
+    [Peer]
+    PublicKey = kHDoekeYhBvfW9a9UQ+UCmpbG423eejTjcjW+DT+JF0=
+    AllowedIPs = 10.7.0.1/32
+    Endpoint = 127.0.0.1:51820
+    PersistentKeepalive = 25
+
+    """
+
+    /// The profile as a file, for the share sheet ("WireGuard" appears there).
+    static var configFile: URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Meridian.conf")
+        try? config.data(using: .utf8)?.write(to: url, options: .atomic)
+        return url
+    }
 }

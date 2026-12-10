@@ -53,7 +53,7 @@ final class OnDeviceTunnelBackend: LocationBackend {
     func status() async -> BackendStatus {
         #if MERIDIAN_IDEVICE
         let alive = await withCheckedContinuation { c in queue.async { c.resume(returning: mrd_is_connected() == 1) } }
-        return alive ? readyStatus : BackendStatus(phase: .disconnected, detail: "Turn on LocalDevVPN, then Connect.")
+        return alive ? readyStatus : BackendStatus(phase: .disconnected, detail: "Turn on LocalDevVPN (or WireGuard), then Connect.")
         #else
         return BackendStatus(phase: .error(BackendError.notBuiltIn.localizedDescription))
         #endif
@@ -81,7 +81,7 @@ final class OnDeviceTunnelBackend: LocationBackend {
     private var readyStatus: BackendStatus {
         BackendStatus(phase: .ready, deviceName: UIDeviceInfo.name, iosVersion: UIDeviceInfo.systemVersion,
                       developerModeEnabled: true, ddiMounted: ddiMounted ?? true,
-                      detail: "On-device tunnel via LocalDevVPN (\(config.tunnelHost))")
+                      detail: "On-device tunnel via loopback VPN (\(config.tunnelHost))")
     }
 
     /// Reconnects transparently (e.g. after the VPN dropped or the phone restarted).
