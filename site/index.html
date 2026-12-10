@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Meridian · System-level location for iPhone, iPad and Chrome</title>
+  <meta name="description" content="Meridian changes the location iOS reports to every app using Apple's developer location-simulation service, and verifies it. Plus a Chrome extension for websites.">
+  <meta name="theme-color" content="#07070a">
+  <link rel="icon" href="assets/favicon.png">
+  <meta property="og:title" content="Meridian">
+  <meta property="og:description" content="System-level location simulation for iPhone & iPad, with a Chrome extension.">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28"> Meridian</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#download">Download</a>
+      <a href="#extension">Extension</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <button class="btn small js-extension">Download extension</button>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="glow"></div>
+    <p class="eyebrow">iPhone · iPad · Chrome</p>
+    <h1>Move your location.<br><span class="grad">System-wide. Verified.</span></h1>
+    <p class="lead">Meridian sets the location <b>iOS itself reports to every app</b> through Apple's developer location-simulation service. Then it reads CoreLocation back to prove the change worked. It doesn't just put a fake pin on a map.</p>
+    <div class="cta">
+      <a class="btn primary" href="#download">Download for iOS</a>
+      <button class="btn js-extension">Download Chrome extension</button>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <div class="pill"><span class="dot"></span> iPhone 16 Pro · Connected</div>
+        <div class="mapfake">
+          <div class="pulse"></div><div class="pin"></div>
+        </div>
+        <div class="sheet">
+          <div class="t">Eiffel Tower, Paris</div>
+          <div class="m">48.858370, 2.294481</div>
+          <div class="ok">✓ iOS reports this location (Δ 0 m)</div>
+          <div class="b">Set Location</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="how">
+    <h2>How it actually works</h2>
+    <p class="sub">On iOS 17 and later there's exactly one way to change the location iOS reports without a jailbreak, and Meridian is built on it.</p>
+    <div class="grid3">
+      <div class="card"><div class="n">1</div><h3>Apple's developer service</h3><p>Xcode can simulate location on a real iPhone through the <code>LocationSimulation</code> developer service. Meridian drives that same service. It needs <b>Developer Mode</b> on.</p></div>
+      <div class="card"><div class="n">2</div><h3>A trusted tunnel</h3><p>The <b>Meridian Companion</b> on your Mac or PC holds the secure developer tunnel to your iPhone. The app controls it over Wi-Fi. An on-device tunnel is in development.</p></div>
+      <div class="card"><div class="n">3</div><h3>Verified, not assumed</h3><p>After every change, Meridian reads iOS's own CoreLocation feed. Third-party apps start as <b>Unverified</b> until you test them in the built-in Lab.</p></div>
+    </div>
+    <div class="note">
+      <b>Not a VPN, not a profile.</b> A VPN changes your IP address, not your GPS. No configuration or MDM profile can set coordinates. Meridian says exactly what changes and what doesn't.
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <h2>Everything in one app</h2>
+    <div class="grid3 features">
+      <div class="f"><span>🗺️</span><h4>World map & search</h4><p>Tap anywhere, or search addresses and places worldwide.</p></div>
+      <div class="f"><span>📍</span><h4>Exact coordinates</h4><p>Paste decimal or DMS coordinates, or a Google/Apple Maps link.</p></div>
+      <div class="f"><span>🚶</span><h4>Route mode</h4><p>Move smoothly along waypoints at walking, cycling or driving speed.</p></div>
+      <div class="f"><span>📊</span><h4>Dashboard</h4><p>Live CoreLocation readout, backend health, activity log.</p></div>
+      <div class="f"><span>🧪</span><h4>Verification Lab</h4><p>A test protocol and a results matrix per app, with CSV export.</p></div>
+      <div class="f"><span>⭐</span><h4>Saved places</h4><p>One tap to jump back. One tap to reset to your real location.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <h2>Download</h2>
+    <p class="sub">Meridian uses a developer service, so it's installed outside the App Store (Xcode, SideStore, AltStore or Sideloadly).</p>
+    <div class="grid3 dl">
+      <div class="card">
+        <h3>iOS app</h3>
+        <p>Full Xcode project (SwiftUI, iOS 17+, iPhone & iPad) with documentation.</p>
+        <a class="btn primary block" href="downloads/Meridian-iOS-source.zip" download>Download iOS project</a>
+        <p class="tiny">Build and install with Xcode and a free Apple ID (re-sign every 7 days) or a paid developer account (1 year).</p>
+      </div>
+      <div class="card">
+        <h3>Companion</h3>
+        <p>Python service for macOS, Windows or Linux. Keeps the developer tunnel to your iPhone open.</p>
+        <a class="btn block" href="downloads/meridian-companion.zip" download>Download Companion</a>
+        <p class="tiny"><code>pip install -r requirements.txt</code> → <code>sudo pymobiledevice3 remote tunneld</code> → <code>python3 meridian_companion.py</code></p>
+      </div>
+      <div class="card">
+        <h3>Chrome extension</h3>
+        <p>Choose the location websites see in Chrome. Optionally send it to your iPhone.</p>
+        <button class="btn block js-extension">Download extension</button>
+        <p class="tiny">Opens the Chrome Web Store, or the manual install below until the store listing is live.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <h3>Install on iPhone in 5 steps</h3>
+      <ol>
+        <li>On a Mac: unzip the project, run <code>brew install xcodegen && xcodegen generate</code>, then open <code>Meridian.xcodeproj</code>.</li>
+        <li>Signing & Capabilities → choose your Team (a free Apple ID works) → Run on your connected iPhone.</li>
+        <li>iPhone: Settings › General › VPN & Device Management → trust your developer certificate.</li>
+        <li>iPhone: Settings › Privacy & Security › <b>Developer Mode</b> → On → restart.</li>
+        <li>Computer: start the Companion and scan its QR code with the iPhone camera. Meridian opens already paired.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="extension">
+    <h2>Chrome extension</h2>
+    <div class="split">
+      <div>
+        <p class="sub left">Meridian Location replaces the location websites get from Chrome's <code>navigator.geolocation</code>. Turn it off and websites see your real location again. Paired with the Companion, the same location goes to your iPhone in one click.</p>
+        <button class="btn primary js-extension">Download extension</button>
+        <div class="manual" id="manual">
+          <h4>Manual install (Developer mode)</h4>
+          <ol>
+            <li><a href="downloads/meridian-chrome-extension.zip" download>Download the extension ZIP</a> and unzip it.</li>
+            <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b> (top right).</li>
+            <li>Click <b>Load unpacked</b> and select the unzipped folder.</li>
+            <li>Pin Meridian from the puzzle-piece menu.</li>
+          </ol>
+        </div>
+      </div>
+      <img class="shot" src="assets/extension.png" alt="Meridian Location extension popup" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Honest FAQ</h2>
+    <details><summary>Will Snapchat, Bump or Locator show the new location?</summary><p>iOS hands them the simulated coordinate, the same as every app that reads CoreLocation. Whether an app accepts it and publishes it to friends depends on that app's own server-side checks, and those aren't public. That's why Meridian marks every app Unverified until you test it. Faking location can break an app's terms and lead to account restrictions.</p></details>
+    <details><summary>Does it work without a computer?</summary><p>The Companion needs a computer while you're simulating. An on-device tunnel (LocalDevVPN plus a pairing file) is in development. It needs a computer only once, for setup.</p></details>
+    <details><summary>Why isn't it in the App Store?</summary><p>Apple offers no public API for an app to change the system location. Meridian uses the developer service Xcode uses, which App Store review doesn't allow.</p></details>
+    <details><summary>Does the Chrome extension change my phone's location?</summary><p>Only when you press <b>Send to iPhone</b> with the Companion running. Otherwise it affects websites in Chrome only.</p></details>
+    <details><summary>How do I go back to my real location?</summary><p>Tap Reset in the app or the extension. If a session dropped, use Force reset, toggle Location Services, or restart the iPhone.</p></details>
+  </section>
+
+  <footer class="site-foot">
+    <p>Meridian is an independent project and is not affiliated with Apple, Google, Snap or any app mentioned. Use it on devices you own.</p>
+    <p><a href="privacy.html">Privacy policy</a></p>
+  </footer>
+
+  <!-- powered by DevTop -->
+  <div class="devtop" id="devtop">
+    <span>powered by <b>DevTop</b></span>
+    <a href="https://devtopmainsite.vercel.app/" target="_blank" rel="noopener">Go to our page</a>
+    <button class="devtop-dash" id="devtopDash" aria-label="More">—</button>
+    <button class="devtop-post" id="devtopPost" hidden>Post</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

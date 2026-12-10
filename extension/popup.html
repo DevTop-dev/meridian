@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meridian Location</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="24" height="24">
+    <h1>Meridian</h1>
+    <label class="switch" title="Simulate location for websites in Chrome">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="status" id="status">
+    <div class="status-line"><span class="dot" id="dot"></span><span id="statusText">Off: websites see your real location</span></div>
+    <div class="coords mono" id="activeCoords"></div>
+  </section>
+
+  <section>
+    <div class="search">
+      <input id="query" type="text" placeholder="Search a place, or paste coordinates / a Maps link" autocomplete="off" spellcheck="false">
+      <button id="searchBtn" class="ghost" aria-label="Search">⏎</button>
+    </div>
+    <ul id="results" class="results" hidden></ul>
+    <p class="error" id="error" hidden></p>
+  </section>
+
+  <section class="preview" id="previewWrap" hidden>
+    <iframe id="map" title="Map preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    <div class="selected">
+      <div>
+        <div class="label" id="selLabel"></div>
+        <div class="mono small" id="selCoords"></div>
+      </div>
+      <button id="save" class="ghost" title="Save place">☆</button>
+    </div>
+    <div class="row">
+      <button id="apply" class="primary">Use in Chrome</button>
+      <button id="sendPhone" class="secondary" title="Send to iPhone via Meridian Companion">Send to iPhone</button>
+    </div>
+  </section>
+
+  <details id="savedBox">
+    <summary>Saved places <span id="savedCount"></span></summary>
+    <ul id="saved" class="saved"></ul>
+  </details>
+
+  <details id="phoneBox">
+    <summary>iPhone · Meridian Companion</summary>
+    <p class="hint">Run <b>meridian_companion.py</b> on this computer, then paste its pairing link. "Send to iPhone" changes the location iOS reports system-wide. Requires Developer Mode on the iPhone.</p>
+    <input id="pairing" type="text" placeholder="meridian://pair?host=…&port=…&token=…" spellcheck="false">
+    <div class="row">
+      <button id="pairBtn" class="secondary">Save pairing</button>
+      <button id="testPhone" class="ghost">Test</button>
+      <button id="resetPhone" class="ghost danger">Reset iPhone</button>
+    </div>
+    <p class="hint mono" id="phoneStatus"></p>
+  </details>
+
+  <footer>
+    <a href="https://meridian-location.vercel.app" target="_blank" rel="noopener">meridian-location.vercel.app</a>
+    <span>Only affects websites in Chrome unless sent to iPhone.</span>
+  </footer>
+  <script src="parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

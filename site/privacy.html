@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy · Meridian</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>.doc{max-width:760px;margin:0 auto;padding:60px 20px}.doc h1{font-size:40px}.doc h2{text-align:left;font-size:22px;margin-top:32px}.doc p,.doc li{color:var(--muted)}</style>
+</head>
+<body>
+  <main class="doc">
+    <p><a href="/">← Meridian</a></p>
+    <h1>Privacy Policy</h1>
+    <p>Last updated: 10 December 2026. This policy covers the Meridian iOS app, the Meridian Companion and the "Meridian Location" Chrome extension.</p>
+
+    <h2>Summary</h2>
+    <p>Meridian has no accounts, no analytics, no ads and no servers of its own. Your locations and settings stay on your devices.</p>
+
+    <h2>Chrome extension</h2>
+    <ul>
+      <li><b>Stored locally:</b> the chosen location, on/off state, saved places and the optional Companion pairing (address and access token). These are kept in <code>chrome.storage.local</code> on your computer and never sent to us.</li>
+      <li><b>Websites:</b> while the extension is on, websites that ask for your location receive the chosen location instead of your real one. Nothing is collected from those pages.</li>
+      <li><b>Place search:</b> when you search, the text you type is sent to OpenStreetMap's Nominatim service to find matching places. The map preview loads from openstreetmap.org. Their <a href="https://osmfoundation.org/wiki/Privacy_Policy">privacy policy</a> applies.</li>
+      <li><b>Send to iPhone:</b> the coordinate is sent only to the Meridian Companion address you paired, usually on your own computer or local network.</li>
+      <li>We do not sell or share data, or use it for any purpose unrelated to the extension's single purpose (setting a simulated location).</li>
+    </ul>
+
+    <h2>iOS app</h2>
+    <p>The app reads your device location only to verify that a simulation is active, and stores locations, history and test notes on the device. It talks only to the Companion or to the device's own developer services.</p>
+
+    <h2>Companion</h2>
+    <p>The Companion runs on your computer, stores its access token and the last simulated coordinate in <code>~/.meridian</code>, and communicates only with your iPhone and the Meridian app.</p>
+
+    <h2>Contact</h2>
+    <p>Questions: open an issue on the project's GitHub repository.</p>
+  </main>
+</body>
+</html>
