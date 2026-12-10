@@ -1,0 +1,9 @@
+*.xcodeproj/
+DerivedData/
+ondevice-shim/target/
+Meridian/Backends/OnDevice/vendor/
+__pycache__/
+.DS_Store
+
+Meridian/Config/OnDevice.local.xcconfig
+ondevice-shim/target/

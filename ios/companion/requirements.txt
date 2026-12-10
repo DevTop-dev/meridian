@@ -1,0 +1,2 @@
+pymobiledevice3>=4.14
+qrcode>=7.4   # optional: prints a pairing QR code in the terminal

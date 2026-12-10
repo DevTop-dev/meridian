@@ -1,0 +1,73 @@
+name: Meridian
+options:
+  bundleIdPrefix: com.devtop
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    DEVELOPMENT_TEAM: ""          # set your Team ID (free or paid Apple ID team)
+    TARGETED_DEVICE_FAMILY: "1,2" # iPhone + iPad
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Meridian:
+    type: application
+    platform: iOS
+    sources:
+      - path: Meridian
+        excludes:
+          - "Backends/OnDevice/vendor/**"
+          - "Config/**"
+    info:
+      path: Meridian/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Meridian
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocationWhenInUseUsageDescription: "Meridian reads the location iOS reports so it can verify whether a simulated location is active system-wide."
+        NSLocalNetworkUsageDescription: "Meridian connects to the Meridian Companion on your computer, or to the on-device developer tunnel, to control location simulation."
+        CFBundleURLTypes:
+          - CFBundleURLName: com.devtop.meridian.pair
+            CFBundleURLSchemes: [meridian]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UIBackgroundModes:
+          - location
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSLocationAlwaysAndWhenInUseUsageDescription: "While a simulated location is active, Meridian keeps running in the background so the simulation stays on."
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Pairing file
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.devtop.meridian.pairing]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.devtop.meridian.pairing
+            UTTypeDescription: Meridian pairing file
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [mobiledevicepairing]
+    configFiles:
+      Debug: Meridian/Config/OnDevice.xcconfig
+      Release: Meridian/Config/OnDevice.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.devtop.meridian
+        SWIFT_OBJC_BRIDGING_HEADER: Meridian/Backends/OnDevice/Meridian-Bridging-Header.h
+        # On-device backend: run ondevice-shim/build-ios.sh; it enables the
+        # library through Meridian/Config/OnDevice.local.xcconfig.
+  MeridianTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [MeridianTests]
+    dependencies:
+      - target: Meridian

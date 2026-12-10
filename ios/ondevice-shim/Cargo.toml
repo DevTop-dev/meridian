@@ -1,0 +1,20 @@
+[package]
+name = "meridian_ondevice"
+version = "0.1.0"
+edition = "2021"
+description = "C ABI shim (meridian_ondevice.h) over the idevice crate for on-device DVT location simulation"
+license = "MIT"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+# Pinned: src/glue.rs was written against 0.1.68's API.
+idevice = { version = "=0.1.68", features = ["core_device_proxy", "tunnel_tcp_stack", "rsd", "dvt", "location_simulation", "mobile_image_mounter", "tss", "tcp"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+once_cell = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"

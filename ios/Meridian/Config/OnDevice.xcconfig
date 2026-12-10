@@ -1,0 +1,3 @@
+// On-device tunnel switches. ondevice-shim/build-ios.sh writes OnDevice.local.xcconfig
+// after building the library; without it the app builds with the Companion backend only.
+#include? "OnDevice.local.xcconfig"
