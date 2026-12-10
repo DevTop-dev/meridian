@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Meridian Location",
   "short_name": "Meridian",
-  "version": "1.0.0",
-  "description": "Set the location websites see in Chrome, and optionally send it to your iPhone through the Meridian Companion.",
+  "version": "1.1.0",
+  "description": "Set the location websites see in Chrome, follow Meridian Desktop on this computer, and optionally send it to your iPhone.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -18,25 +18,44 @@
       "32": "icons/icon32.png"
     }
   },
-  "permissions": ["storage"],
-  "host_permissions": ["https://nominatim.openstreetmap.org/*"],
-  "optional_host_permissions": ["http://*/*"],
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://nominatim.openstreetmap.org/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content/main.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/main.js"
+      ],
       "run_at": "document_start",
       "all_frames": true,
       "match_about_blank": true,
       "world": "MAIN"
     },
     {
-      "matches": ["<all_urls>"],
-      "js": ["content/bridge.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/bridge.js"
+      ],
       "run_at": "document_start",
       "all_frames": true,
       "match_about_blank": true
     }
   ],
-  "homepage_url": "https://meridian-location.vercel.app"
+  "homepage_url": "https://meridian-location.vercel.app",
+  "background": {
+    "service_worker": "background.js"
+  }
 }

@@ -85,10 +85,10 @@
         <p class="tiny">Build and install with Xcode and a free Apple ID (re-sign every 7 days) or a paid developer account (1 year).</p>
       </div>
       <div class="card">
-        <h3>Companion</h3>
-        <p>For any Mac or Windows PC. Double-click the launcher: it installs everything and keeps the developer tunnel to your iPhone open.</p>
-        <a class="btn block" href="downloads/meridian-companion.zip" download>Download Companion</a>
-        <p class="tiny">One-time pairing for computer-free use: <code>pair-iphone-mac.command</code> / <code>pair-iphone-windows.bat</code>. Everyday Companion: macOS <code>start-mac.command</code> (first time: right-click › Open). Windows: install the free <b>Apple Devices</b> app, then <code>start-windows.bat</code>. Needs Python 3.9+.</p>
+        <h3>Meridian Desktop</h3>
+        <p>A real app for Mac and Windows, no terminal. One map window sets the location on your iPhone and in your computer's browsers, and does the one-time pairing for computer-free use.</p>
+        <a class="btn block" href="downloads/meridian-companion.zip" download>Download for Mac &amp; Windows</a>
+        <p class="tiny">macOS: open <code>Meridian.app</code> (first time: right-click › Open). Windows: install the free <b>Apple Devices</b> app, then open <code>Meridian.vbs</code>. Needs Python 3.9+ (the app links to it). On the computer, websites in Chrome follow the location through the extension; macOS and Windows don't allow changing the system location for other apps.</p>
       </div>
       <div class="card">
         <h3>Chrome extension</h3>
@@ -105,7 +105,7 @@
         <li>Signing & Capabilities → choose your Team (a free Apple ID works) → Run on your connected iPhone.</li>
         <li>iPhone: Settings › General › VPN & Device Management → trust your developer certificate.</li>
         <li>iPhone: Settings › Privacy & Security › <b>Developer Mode</b> → On → restart.</li>
-        <li>Computer (Mac or Windows): unzip the Companion, double-click <code>start-mac.command</code> or <code>start-windows.bat</code>, then scan its QR code with the iPhone camera. Meridian opens already paired.</li>
+        <li>Computer (Mac or Windows): unzip Meridian Desktop and open <code>Meridian.app</code> or <code>Meridian.vbs</code>. Set the location right there on the map, or scan the QR code in its sidebar with the iPhone camera to control it from the Meridian app.</li>
       </ol>
     </div>
   </section>
@@ -114,7 +114,7 @@
     <h2>Chrome extension</h2>
     <div class="split">
       <div>
-        <p class="sub left">Meridian Location replaces the location websites get from Chrome's <code>navigator.geolocation</code>. Turn it off and websites see your real location again. Paired with the Companion, the same location goes to your iPhone in one click.</p>
+        <p class="sub left">Meridian Location replaces the location websites get from Chrome's <code>navigator.geolocation</code>. Turn it off and websites see your real location again. With Meridian Desktop running, the extension follows the location you set in the app automatically, and the same location can go to your iPhone in one click.</p>
         <button class="btn primary js-extension">Download extension</button>
         <div class="manual" id="manual">
           <h4>Manual install (Developer mode)</h4>
@@ -133,9 +133,10 @@
   <section class="section" id="faq">
     <h2>Honest FAQ</h2>
     <details><summary>Will Snapchat, Bump or Locator show the new location?</summary><p>iOS hands them the simulated coordinate, the same as every app that reads CoreLocation. Whether an app accepts it and publishes it to friends depends on that app's own server-side checks, and those aren't public. That's why Meridian marks every app Unverified until you test it. Faking location can break an app's terms and lead to account restrictions.</p></details>
-    <details><summary>Does it work without a computer?</summary><p>After a one-time pairing, yes. Plug the iPhone into any Mac or Windows PC once and run <code>pair-iphone-mac.command</code> or <code>pair-iphone-windows.bat</code> from the Companion download, then scan the QR code. Meridian then changes location on its own through LocalDevVPN (free on the App Store). Meridian must keep running while a location is active. Needs iOS 17.4 to 26.3; the on-device mode is new and not yet tested on many devices.</p></details>
+    <details><summary>Does it work without a computer?</summary><p>After a one-time pairing, yes. Plug the iPhone into any Mac or Windows PC once, open Meridian Desktop, press <b>Start one-time pairing</b> and scan the QR code. Meridian then changes location on its own through LocalDevVPN (free on the App Store). Meridian must keep running while a location is active. Needs iOS 17.4 to 26.3; the on-device mode is new and not yet tested on many devices.</p></details>
     <details><summary>Why isn't it in the App Store?</summary><p>Apple offers no public API for an app to change the system location. Meridian uses the developer service Xcode uses, which App Store review doesn't allow.</p></details>
-    <details><summary>Does the Chrome extension change my phone's location?</summary><p>Only when you press <b>Send to iPhone</b> with the Companion running. Otherwise it affects websites in Chrome only.</p></details>
+    <details><summary>Does the Chrome extension change my phone's location?</summary><p>Only when you press <b>Send to iPhone</b> with Meridian Desktop running. Otherwise it affects websites in Chrome only.</p></details>
+    <details><summary>Can Meridian change my computer's location?</summary><p>For websites, yes: Meridian Desktop sets it and the Chrome extension (Chrome, Edge, Brave) applies it to every page. macOS and Windows have no supported way to override the system location for native apps (Maps, Weather, other desktop apps), so Meridian doesn't touch those and doesn't claim to.</p></details>
     <details><summary>How do I go back to my real location?</summary><p>Tap Reset in the app or the extension. If a session dropped, use Force reset, toggle Location Services, or restart the iPhone.</p></details>
   </section>
 

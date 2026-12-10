@@ -17,7 +17,8 @@ function renderStatus() {
   const on = state.enabled && state.lat != null;
   $("enabled").checked = state.enabled;
   $("dot").classList.toggle("on", on);
-  $("statusText").textContent = on ? `On: websites see ${state.label || "the chosen location"}` : "Off: websites see your real location";
+  const via = state.source === "desktop" ? " (from Meridian Desktop)" : "";
+  $("statusText").textContent = on ? `On: websites see ${state.label || "the chosen location"}${via}` : "Off: websites see your real location";
   $("activeCoords").textContent = state.lat != null ? fmt(state) : "No location chosen yet";
 }
 
@@ -134,6 +135,7 @@ async function phoneAction(label, fn) {
 // ---------- events
 $("enabled").addEventListener("change", async (e) => {
   state.enabled = e.target.checked && state.lat != null;
+  state.source = "popup";
   if (e.target.checked && state.lat == null) showError("Choose a location first.");
   await save(); renderStatus();
 });
@@ -142,7 +144,7 @@ $("query").addEventListener("keydown", (e) => { if (e.key === "Enter") search();
 
 $("apply").addEventListener("click", async () => {
   if (!selection) return;
-  Object.assign(state, { lat: selection.lat, lon: selection.lon, label: selection.label, enabled: true });
+  Object.assign(state, { lat: selection.lat, lon: selection.lon, label: selection.label, enabled: true, source: "popup" });
   await save(); renderStatus();
   $("apply").textContent = "Applied ✓ Reload the page";
   setTimeout(() => ($("apply").textContent = "Use in Chrome"), 2200);
@@ -178,8 +180,15 @@ $("sendPhone").addEventListener("click", () => {
 });
 
 // ---------- init
+$("followDesktop").addEventListener("change", async (e) => {
+  state.followDesktop = e.target.checked; await save();
+  if (e.target.checked) { await chrome.runtime.sendMessage("desktop-sync").catch(() => {}); await load(); renderStatus(); }
+});
+
 (async () => {
+  await chrome.runtime.sendMessage("desktop-sync").catch(() => {}); // pick up Meridian Desktop right away
   await load();
+  $("followDesktop").checked = state.followDesktop !== false;
   if (state.lat != null) selection = { lat: state.lat, lon: state.lon, label: state.label };
   renderStatus(); renderSelection(); renderSaved();
   if (state.companion) $("phoneStatus").textContent = `Paired with ${state.companion.host}:${state.companion.port}`;

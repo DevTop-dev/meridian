@@ -53,3 +53,6 @@ footer a { color: var(--accent2); text-decoration: none; }
 .slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
 .switch input:checked + .slider { background: linear-gradient(135deg, var(--accent), var(--accent2)); }
 .switch input:checked + .slider::before { transform: translateX(18px); }
+
+.follow{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted,#9a9aa5);margin:4px 2px 10px;cursor:pointer}
+.follow input{accent-color:#8b5cf6}

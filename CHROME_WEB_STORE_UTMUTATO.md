@@ -71,6 +71,8 @@ Lets the user set a custom location that websites receive through the browser's 
 |---|---|
 | `storage` | `Stores the chosen location, on/off state, saved places and the optional companion pairing locally in the browser.` |
 | Host permission `<all_urls>` (content scripts) | `The extension's single purpose is to replace the geolocation that websites receive. To do that it must run on every page the user visits. It only overrides navigator.geolocation and reads or sends no page content.` |
+| `alarms` | `Checks every 30 seconds whether the user's own Meridian Desktop app on this computer has a new location, so websites follow the location the user set there.` |
+| Host permission `http://127.0.0.1/*` | `Reads the location the user set in their own Meridian Desktop app, which runs only on this computer (localhost). No other server is contacted.` |
 | `https://nominatim.openstreetmap.org/*` | `Used to search for place names that the user types into the popup.` |
 | Optional host permission `http://*/*` | `Requested only when the user pairs the extension with their own Meridian Companion running on their computer or local network, to send the chosen coordinate to it. Not requested otherwise.` |
 | **Are you using remote code?** | **No, I am not using remote code.** (Minden JavaScript a csomagban van.) |
